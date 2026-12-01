@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SECOND LIFE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Philosopher:ital,wght@0,400;0,700;1,400&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Noto+Serif+KR:wght@400;600&family=Philosopher:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -46,15 +47,15 @@
       </div>
 
       <div class="slider">
-        <button class="arrow prev" aria-label="이전">&#10094;</button>
+        <button class="arrow" id="prevBtn" aria-label="이전">&#10094;</button>
         <div class="slider-imgs">
-          <img id="img0" class="s-top" src="images/things.jpg" alt="">
+          <img id="slot0" class="s-top" src="images/main_jpg.png" alt="THINGS 상자">
           <div class="s-bottom">
-            <img id="img1" src="images/typewriter.jpg" alt="">
-            <img id="img2" src="images/nutcracker.jpg" alt="">
+            <img id="slot1" class="s-left" src="images/main1_jpg.png" alt="타자기">
+            <img id="slot2" class="s-right" src="images/main2_jpg.png" alt="호두까기">
           </div>
         </div>
-        <button class="arrow next" aria-label="다음">&#10095;</button>
+        <button class="arrow" id="nextBtn" aria-label="다음">&#10095;</button>
       </div>
     </div>
   </section>
@@ -67,26 +68,26 @@
         <h2>This week's objects</h2>
         <p class="sub">이번주 모두가 선정한 인기 전시물</p>
       </div>
-      <a href="#" class="more">전체 전시물 보기 &gt;</a>
+      <a href="#" class="more">전체 전시물 보기 &nbsp;&gt;</a>
     </div>
 
     <div class="ex-grid">
       <article class="card big">
-        <div class="frame"><img src="images/camera.jpg" alt=""><span class="num">3/4</span></div>
+        <div class="frame"><img src="images/sub_jpg.png" alt="필름 카메라"></div>
         <p class="tag">NO . 190 . 243253 CAMERA</p>
         <h3>아버지의 첫 월급으로 산 필름 카메라</h3>
         <p class="desc">아버지가 처음 직장에 다니시고 열심히 돈을 모아 처음으로 자신만을 위해 산 물건이 바로 이 카메라 입니다 이 카메라는 아버지가 어렸을적에,,,,,더보기</p>
       </article>
 
-      <article class="card small c1">
-        <div class="frame"><img src="images/phone.jpg" alt=""><span class="num">2/6</span></div>
+      <article class="card small">
+        <div class="frame"><img src="images/sub1_jpg.png" alt="전화기"></div>
         <p class="tag">NO . 190 . 243253 CAMERA</p>
         <h3>히틀러가 사용한 전화기</h3>
         <p class="desc">아버지가 처음 직장에 다니시고 열심히 돈을 모아 처음으로 자신만을 위해 산 물건이 바로 이 카메라 입니다 이 카메라는 아버지가 어렸을적에,,,,,더보기</p>
       </article>
 
-      <article class="card small c2">
-        <div class="frame tilt"><img src="images/typewriter2.jpg" alt=""><span class="num">3/5</span></div>
+      <article class="card small">
+        <div class="frame tilt"><img src="images/sub2_jpg.png" alt="타자기"></div>
         <p class="tag">NO . 190 . 243253 CAMERA</p>
         <h3>1874년 기차 출신 할아버지 산 타자기</h3>
         <p class="desc">아버지가 처음 직장에 다니시고 열심히 돈을 모아 처음으로 자신만을 위해 산 물건이 바로 이 카메라 입니다 이 카메라는 아버지가 어렸을적에,,,,,더보기</p>
@@ -102,7 +103,7 @@
 
     <div class="about-inner">
       <div class="upload-box">
-        <div class="camera-icon">&#128247;</div>
+        <img class="camera-icon" src="images/free-icon-camera-4711739.png" alt="카메라 아이콘">
         <button class="record-btn" id="recordBtn">나의 물건 기록하기 &nbsp;&#10095;</button>
       </div>
 
@@ -125,26 +126,39 @@
       <div>
         <h4>SNS</h4>
         <div class="sns">
-          <a href="#" style="color:#f00">&#9654;</a>
-          <a href="#" style="color:#1877f2">f</a>
-          <a href="#" style="color:#c13584">&#9711;</a>
+          <a href="#"><img src="images/free-icon-youtube-1384060.png" alt="YouTube"></a>
+          <a href="#"><img src="images/free-icon-facebook-5968764.png" alt="Facebook"></a>
+          <a href="#"><img src="images/free-icon-instagram-174855.png" alt="Instagram"></a>
         </div>
       </div>
       <div>
         <h4>회사 소개</h4>
-        <a href="#">SECOND LIFE 소개</a><a href="#">보안</a><a href="#">채용</a><a href="#">서비스 상태</a><a href="#">이용 약관 및 개인정보 보호정책</a>
+        <a href="#">SECOND LIFE 소개</a>
+        <a href="#">보안</a>
+        <a href="#">체용</a>
+        <a href="#">서비스 상태</a>
+        <a href="#">이용 약관 및 개인정보 보호정책</a>
       </div>
       <div>
         <h4>다운로드</h4>
-        <a href="#">ios &amp; Android</a><a href="#">Mac &amp; Windows</a><a href="#">캘린더</a>
+        <a href="#">ios &amp; Android</a>
+        <a href="#">Mac &amp; Windows</a>
+        <a href="#">캘린더</a>
       </div>
       <div>
         <h4>자료</h4>
-        <a href="#">도움말 센터</a><a href="#">요금제</a><a href="#">블로그</a><a href="#">커뮤니티</a><a href="#">템플릿</a><a href="#">추천인</a>
+        <a href="#">도움말 센터</a>
+        <a href="#">요금제</a>
+        <a href="#">블로그</a>
+        <a href="#">커뮤니티</a>
+        <a href="#">템플릿</a>
+        <a href="#">추천인</a>
       </div>
       <div>
         <h4>용도별</h4>
-        <a href="#">회사</a><a href="#">팀</a><a href="#">개인</a>
+        <a href="#">회사</a>
+        <a href="#">팀</a>
+        <a href="#">개인</a>
       </div>
     </div>
   </footer>
