@@ -1,4 +1,4 @@
-// 1) 현재 보고 있는 섹션에 맞춰 네비 메뉴 강조
+// 1) 스크롤 위치에 맞춰 네비 메뉴 강조
 const sections = document.querySelectorAll('.section');
 const menuLinks = document.querySelectorAll('.menu a[href^="#"]:not([href="#"])');
 
@@ -14,31 +14,32 @@ const observer = new IntersectionObserver((entries) => {
 
 sections.forEach((sec) => observer.observe(sec));
 
-// 2) 메인 이미지 슬라이드 (좌우 화살표)
-const imageSets = [
-  ['images/things.jpg', 'images/typewriter.jpg', 'images/nutcracker.jpg'],
-  ['images/camera.jpg', 'images/phone.jpg', 'images/typewriter2.jpg'],
+// 2) 메인 이미지 슬라이드 (좌우 화살표: 3장이 자리를 돌아가며 바뀜)
+const images = [
+  'images/main_jpg.png',
+  'images/main1_jpg.png',
+  'images/main2_jpg.png',
 ];
-let current = 0;
 const slots = [
-  document.getElementById('img0'),
-  document.getElementById('img1'),
-  document.getElementById('img2'),
+  document.getElementById('slot0'),
+  document.getElementById('slot1'),
+  document.getElementById('slot2'),
 ];
+let offset = 0;
 
-function showSlide(index) {
-  current = (index + imageSets.length) % imageSets.length;
+function showSlide(direction) {
+  offset = (offset + direction + images.length) % images.length;
   slots.forEach((img, i) => {
     img.style.opacity = 0;
     setTimeout(() => {
-      img.src = imageSets[current][i];
+      img.src = images[(i + offset) % images.length];
       img.style.opacity = 1;
-    }, 200);
+    }, 250);
   });
 }
 
-document.querySelector('.arrow.prev').addEventListener('click', () => showSlide(current - 1));
-document.querySelector('.arrow.next').addEventListener('click', () => showSlide(current + 1));
+document.getElementById('prevBtn').addEventListener('click', () => showSlide(-1));
+document.getElementById('nextBtn').addEventListener('click', () => showSlide(1));
 
 // 3) 버튼 동작 (임시)
 document.getElementById('recordBtn').addEventListener('click', () => {
