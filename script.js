@@ -16,9 +16,9 @@ sections.forEach((sec) => observer.observe(sec));
 
 // 2) 메인 이미지 슬라이드 (좌우 화살표: 3장이 자리를 돌아가며 바뀜)
 const images = [
-  'images/main_jpg.png',
-  'images/main1_jpg.png',
-  'images/main2_jpg.png',
+  'main.jpg.png',
+  'main1.jpg.png',
+  'main2.jpg.png',
 ];
 const slots = [
   document.getElementById('slot0'),
